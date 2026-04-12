@@ -1,4 +1,4 @@
-# Laravel Reorderable v2
+# Laravel Reorderable
 
 ![Laravel Reorderable](docs/images/header.png)
 
