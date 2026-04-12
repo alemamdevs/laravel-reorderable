@@ -23,7 +23,7 @@ class ReorderableServiceProvider extends ServiceProvider
         $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'reorderable');
 
-        if (class_exists(Livewire::class)) {
+        if (class_exists(Livewire::class) && $this->app->bound('livewire')) {
             Livewire::component('reorderable-list', ReorderableList::class);
         }
 

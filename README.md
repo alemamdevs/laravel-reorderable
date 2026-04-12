@@ -20,7 +20,7 @@
 
 ---
 
-## 📦 Installation
+## Installation
 
 ```bash
 composer require atomcoder/laravel-reorderable
@@ -39,7 +39,7 @@ This will:
 
 ---
 
-## ⚙️ Setup
+## Setup
 
 ### 1. Add a sort column (required)
 
@@ -94,7 +94,7 @@ $tasks = Task::ordered()->get();
 
 ---
 
-## 🧠 Usage
+## Usage
 
 The examples below use a `Task` model, but you can use **any model** that implements the trait.
 
@@ -126,7 +126,7 @@ The examples below use a `Task` model, but you can use **any model** that implem
 
 ---
 
-## 🔁 How Reordering Works
+## How Reordering Works
 
 This process is identical regardless of which model you are using.
 
@@ -137,7 +137,7 @@ This process is identical regardless of which model you are using.
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ```php
 'allowed_models' => [
@@ -147,7 +147,7 @@ This process is identical regardless of which model you are using.
 
 ---
 
-## 🛠️ Generator Command
+## Generator Command
 
 Quickly scaffold reorder support:
 
@@ -157,7 +157,7 @@ php artisan reorderable:make Task --table=tasks --label=title
 
 ---
 
-## 🎯 Demo Page
+## Demo Page
 
 Enable in config:
 
@@ -176,7 +176,7 @@ Then visit:
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 composer test
@@ -184,6 +184,6 @@ composer test
 
 ---
 
-## 📄 License
+## License
 
 MIT
