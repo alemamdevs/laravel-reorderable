@@ -147,9 +147,13 @@ This process is identical regardless of which model you are using.
 
 ---
 
-## Generator Command
+## Model Generator Command
 
-Quickly scaffold reorder support:
+The generator command helps you quickly scaffold reorder support for a model.
+
+Use it when you want to prepare an existing Eloquent model for drag-and-drop sorting without setting up every part manually.
+
+### Basic usage
 
 ```bash
 php artisan reorderable:make Task --table=tasks --label=title
