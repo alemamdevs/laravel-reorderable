@@ -4,34 +4,44 @@
 
 > Drag & drop sorting for Laravel models (Blade + Livewire)
 
+---
 
-A Laravel 13 package for drag-and-drop / reorder functionality with:
+## ✨ Features
 
+- Drag & drop reordering (SortableJS)
 - Eloquent trait-based ordering
-- grouped reordering support
+- Grouped reordering (e.g. per project/list)
 - JSON reorder endpoint
-- Blade starter component
+- Blade component
 - Livewire component
-- event dispatching
-- generator command
-- demo route / page
-- install command
+- Event dispatching
+- Artisan generator
+- Demo page included
 
-## Install
+---
+
+## 📦 Installation
 
 ```bash
 composer require atomcoder/laravel-reorderable
+```
+
+Then run:
+
+```bash
 php artisan reorderable:install
 ```
 
-## Publish config / views
+This will:
+- publish config
+- publish views
+- prepare stubs
 
-```bash
-php artisan vendor:publish --tag=reorderable-config
-php artisan vendor:publish --tag=reorderable-views
-```
+---
 
-## Add a sort column
+## ⚙️ Setup
+
+### 1. Add a sort column
 
 ```php
 Schema::table('tasks', function (Blueprint $table) {
@@ -39,7 +49,9 @@ Schema::table('tasks', function (Blueprint $table) {
 });
 ```
 
-## Model
+---
+
+### 2. Use the trait in your model
 
 ```php
 namespace App\Models;
@@ -63,15 +75,19 @@ class Task extends Model implements ReorderableContract
 }
 ```
 
-## Config
+---
+
+### 3. Load ordered data
 
 ```php
-'allowed_models' => [
-    App\Models\Task::class,
-],
+$tasks = Task::ordered()->get();
 ```
 
-## Blade usage
+---
+
+## 🧠 Usage
+
+### Blade Component
 
 ```blade
 @include('reorderable::components.list', [
@@ -83,7 +99,9 @@ class Task extends Model implements ReorderableContract
 ])
 ```
 
-## Livewire usage
+---
+
+### Livewire Component
 
 ```blade
 <livewire:reorderable-list
@@ -95,13 +113,38 @@ class Task extends Model implements ReorderableContract
 />
 ```
 
-## Generator command
+---
+
+## 🔁 How Reordering Works
+
+1. User drags items in UI
+2. Order is captured via SortableJS / Livewire
+3. Request sent to backend
+4. `sort_order` is updated in database
+
+---
+
+## ⚙️ Configuration
+
+```php
+'allowed_models' => [
+    App\Models\Task::class,
+],
+```
+
+---
+
+## 🛠️ Generator Command
+
+Quickly scaffold reorder support:
 
 ```bash
 php artisan reorderable:make Task --table=tasks --label=title
 ```
 
-## Demo route
+---
+
+## 🎯 Demo Page
 
 Enable in config:
 
@@ -117,3 +160,17 @@ Then visit:
 ```text
 /reorderable/demo
 ```
+
+---
+
+## 🧪 Testing
+
+```bash
+composer test
+```
+
+---
+
+## 📄 License
+
+MIT
