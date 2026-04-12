@@ -41,7 +41,11 @@ This will:
 
 ## ⚙️ Setup
 
-### 1. Add a sort column
+### 1. Add a sort column (required)
+
+This package can be used with **any Eloquent model**. The only requirement is that the model's database table contains a sortable column (by default: `sort_order`).
+
+You can add this column to **any existing table** (e.g. `tasks`, `posts`, `sections`, `images`, etc).
 
 ```php
 Schema::table('tasks', function (Blueprint $table) {
@@ -49,9 +53,13 @@ Schema::table('tasks', function (Blueprint $table) {
 });
 ```
 
+> You may rename the column if needed (e.g. `position`, `order_index`), but you must then define `$sortColumn` on your model.
+
 ---
 
 ### 2. Use the trait in your model
+
+This works with **any model**, not just `Task`. Replace `Task` with your own model (e.g. `Post`, `Section`, `Image`, etc).
 
 ```php
 namespace App\Models;
@@ -80,6 +88,7 @@ class Task extends Model implements ReorderableContract
 ### 3. Load ordered data
 
 ```php
+// Always use the ordered() scope when retrieving sortable models
 $tasks = Task::ordered()->get();
 ```
 
@@ -87,12 +96,14 @@ $tasks = Task::ordered()->get();
 
 ## 🧠 Usage
 
+The examples below use a `Task` model, but you can use **any model** that implements the trait.
+
 ### Blade Component
 
 ```blade
 @include('reorderable::components.list', [
     'items' => $tasks,
-    'modelClass' => App\Models\Task::class,
+    'modelClass' => App\Models\Task::class, // Replace with your model class
     'groupColumn' => 'project_id',
     'groupValue' => $project->id,
     'title' => 'Reorder Tasks',
@@ -106,7 +117,7 @@ $tasks = Task::ordered()->get();
 ```blade
 <livewire:reorderable-list
     :items="$tasks"
-    model-class="App\Models\Task"
+    model-class="App\Models\Task" // Replace with your model
     group-column="project_id"
     :group-value="$project->id"
     title="Reorder Tasks"
@@ -116,6 +127,8 @@ $tasks = Task::ordered()->get();
 ---
 
 ## 🔁 How Reordering Works
+
+This process is identical regardless of which model you are using.
 
 1. User drags items in UI
 2. Order is captured via SortableJS / Livewire
