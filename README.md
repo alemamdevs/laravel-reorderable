@@ -1,5 +1,10 @@
 # Laravel Reorderable v2
 
+![Laravel Reorderable](docs/images/header.png)
+
+> Drag & drop sorting for Laravel models (Blade + Livewire)
+
+
 A Laravel 13 package for drag-and-drop / reorder functionality with:
 
 - Eloquent trait-based ordering
