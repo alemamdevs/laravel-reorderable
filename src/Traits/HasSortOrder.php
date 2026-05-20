@@ -2,6 +2,7 @@
 
 namespace Atomcoder\LaravelReorderable\Traits;
 
+use Atomcoder\LaravelReorderable\Enums\SortDirection;
 use Illuminate\Database\Eloquent\Builder;
 
 trait HasSortOrder
@@ -33,9 +34,23 @@ trait HasSortOrder
             : config('reorderable.sort_column', 'sort_order');
     }
 
-    public function scopeOrdered(Builder $query): Builder
+    public function scopeOrdered(Builder $query, SortDirection|string|null $direction = null): Builder
     {
-        return $query->orderBy($this->getSortColumnName());
+        $direction = SortDirection::fromValue($direction ?? $this->getDefaultSortDirection());
+
+        return $query->orderBy($this->getSortColumnName(), $direction->value);
+    }
+
+    /**
+     * Get the default sort direction.
+     */
+    public function getDefaultSortDirection(): SortDirection
+    {
+        return SortDirection::fromValue(
+            property_exists($this, 'reorderSortDirection')
+                ? $this->reorderSortDirection
+                : SortDirection::Asc
+        );
     }
 
     public function moveToPosition(int $position, ?string $groupColumn = null, mixed $groupValue = null): void

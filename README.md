@@ -70,6 +70,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Atomcoder\LaravelReorderable\Contracts\ReorderableContract;
+use Atomcoder\LaravelReorderable\Enums\SortDirection;
 use Atomcoder\LaravelReorderable\Traits\HasSortOrder;
 
 class Task extends Model implements ReorderableContract
@@ -83,6 +84,8 @@ class Task extends Model implements ReorderableContract
     ];
 
     protected string $sortColumn = 'sort_order';
+
+    protected SortDirection|string $reorderSortDirection = SortDirection::Asc;
 
     public function getReorderLabel(): string
     {
@@ -113,6 +116,19 @@ $tasks = Task::query()
 ```
 
 Use `ordered()` whenever you fetch reorderable items for display.
+
+To sort descending, pass a direction string or the enum:
+
+```php
+use Atomcoder\LaravelReorderable\Enums\SortDirection;
+
+$tasks = Task::query()
+    ->where('project_id', $project->id)
+    ->ordered(SortDirection::Desc)
+    ->get();
+```
+
+`SortDirection::fromValue()` accepts `SortDirection`, `asc` or `desc` strings (case-insensitive), or `null`, and returns a `SortDirection` (defaults to `Asc`).
 
 ### 5. Render the UI
 
@@ -176,9 +192,11 @@ Your model must:
 | Item | Required | What it does |
 | --- | --- | --- |
 | `$sortColumn` | No | Overrides the name of the database column that stores the order. If omitted, the package uses `config('reorderable.sort_column')`. |
+| `$reorderSortDirection` | No | Default direction for `ordered()` when no argument is provided. Accepts `SortDirection` or `asc`/`desc` strings (case-insensitive). |
 | `getReorderLabel()` | Usually yes | Returns the text shown in the UI. The trait provides a fallback using `name`, `title`, `label`, or the primary key, but defining it explicitly is clearer. |
 | `getReorderKey()` | No | Returns the identifier sent by the UI. The default is the model primary key. Keep this aligned with your actual primary key because reordering uses `whereKey()` internally. |
-| `ordered()` | No | Query scope that sorts by the reorder column ascending. |
+| `ordered()` | No | Query scope that sorts by the reorder column. Accepts `SortDirection`, `asc`/`desc`, or `null` (falls back to `getDefaultSortDirection()`). |
+| `getDefaultSortDirection()` | No | Override to return a custom default direction as `SortDirection` (use `SortDirection::fromValue()` to normalize input). |
 | `moveToPosition()` | No | Moves one model to a specific position and renumbers the rest. |
 | `reorderFromArray()` | No | Reorders records based on an array of IDs. Used internally by the package. |
 
